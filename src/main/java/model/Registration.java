@@ -64,7 +64,7 @@ public class Registration {
         }
         // findConflicts gives back every registered section that overlaps, so one call
         // tells us both whether there is a clash and which course it is with
-        ArrayList<Section> conflicts = clashDetector.findConflicts(section, timetable);
+                        java.util.List<Section> conflicts = clashDetector.findConflicts(section, timetable);
         if (!conflicts.isEmpty()) {
             Section other = conflicts.get(0);
             return new RegistrationResult(false,
