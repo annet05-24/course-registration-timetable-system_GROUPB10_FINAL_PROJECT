@@ -46,4 +46,18 @@ public class CourseManager {
         list.sort((a, b) -> a.getCourseCode().compareTo(b.getCourseCode()));
         return list;
     }
+
+    // Returns true if a course was removed, false if no course had that code
+    public boolean removeCourse(String courseCode) {
+        return courses.remove(courseCode) != null;
+    }
+
+    // Sections of one course, or an empty list when the course does not exist
+    public ArrayList<Section> getSectionsForCourse(String courseCode) {
+        Course course = courses.get(courseCode);
+        if (course == null) {
+            return new ArrayList<>();
+        }
+        return course.getSections();
+    }
 }
