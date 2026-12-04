@@ -20,6 +20,11 @@ import main.java.model.TimeSlot;
 import javafx.geometry.Insets;
 import java.io.IOException;
 import main.java.data.DataStore;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.GridPane;
+import javafx.scene.control.ScrollPane;
+
 
 
 
@@ -31,7 +36,7 @@ public class RegistrationApp extends Application {
     @Override 
     public void start(Stage stage) {
         Label title = new Label("Course Registration System");
-        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-test-fill: #17365D");
+        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #17365D");
 
 
         Button registerButton = new Button("Register for Courses");
@@ -41,19 +46,17 @@ public class RegistrationApp extends Application {
         
 
 
-        Button timetableButton = new Button("View Timetable");
         registerButton.setStyle("-fx-background-color: #17365D; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10px 20px;");
 
         dropButton.setStyle("-fx-background-color: #DCE6F1; -fx-text-fill: #17365D; -fx-font-size: 14px; -fx-padding: 10px 20px;");
 
-        timetableButton.setStyle("-fx-background-color: #DCE6F1; -fx-text-fill: #17365D; -fx-font-size: 14px; -fx-padding: 10px 20px;");
 
         ListView<Section> sectionList = new ListView<>();
         
         
         CoreCourse oop = new CoreCourse("CS213", "Object-Oriented Programming", 3, 2); 
         Section oopSection1 = new Section("CS213-A","A", "Sample Lecturer", 1, oop);
-        oop.addSection(oopSection1);
+        
         TimeSlot oopTime = new TimeSlot(
             "Monday",
             LocalTime.of(9, 0),
@@ -135,36 +138,7 @@ public class RegistrationApp extends Application {
             alert.showAndWait();
         });
 
-        timetableButton.setOnAction(e -> {
-
-            StringBuilder timetableText = new StringBuilder();
-
-            for (Section section : registration.getTimetable().getRegisteredSections()) {
-                timetableText.append(section.toString()).append("\n");
-
-                for(TimeSlot session : section.getSessions()){
-                    timetableText.append(session.getDay()).append(": ").append(session.getStartTime()).append(" - ").append(session.getEndTime());
-                    
-                }
-
-                timetableText.append("\n");
-
-            }
-            
-
-            if (timetableText.length() == 0) {
-                timetableText.append("No courses registered yet.");
-            }
-
-            Alert alert = new Alert(
-                    Alert.AlertType.INFORMATION,
-                    timetableText.toString()
-            );
-
-            alert.setTitle("My Timetable");
-            alert.setHeaderText("Registered Sections");
-            alert.showAndWait();
-        });
+        
 
         for(Course course : courseManager.getAvailableCourses()) {
             sectionList.getItems(). addAll(course.getSections());
@@ -184,22 +158,184 @@ public class RegistrationApp extends Application {
             alert.showAndWait();
         });
 
-        VBox layout = new VBox(15);
-        layout.setPadding(new Insets(25));
-        layout.setStyle(" -fx-background-color: #F4F7FB;");
-
-        layout.getChildren().addAll(title, registerButton, dropButton, timetableButton, sectionList);
-
         
-        Scene scene = new Scene(layout, 650, 500);
-        stage.setTitle("Course Registration System and Timetable Management");
+        // PAGE 1: AVAILABLE COURSES
+        ListView<Course> catalogList = new ListView<>();
+        catalogList.getItems().addAll(courseManager.getAvailableCourses());
+
+        Label courseDetails = new Label("Select a course to see its details.");
+        courseDetails.setWrapText(true);
+
+        catalogList.getSelectionModel().selectedItemProperty().addListener(
+            (obs, oldCourse, selectedCourse) -> {
+
+                if (selectedCourse == null) {
+                    courseDetails.setText("Select a course.");
+                    return;
+                }
+
+                StringBuilder details = new StringBuilder();
+                details.append(selectedCourse.getCourseName()).append("\n");
+                details.append("Credits: ").append(selectedCourse.getUnits()).append("\n");
+
+                for (Section section : selectedCourse.getSections()) {
+                    details.append("\nSection: ").append(section.getSectionID());
+                    details.append("\nLecturer: ").append(section.getLecturerName());
+
+                    for (TimeSlot time : section.getSessions()) {
+                        details.append("\n")
+                               .append(time.getDay()).append("  ")
+                               .append(time.getStartTime()).append(" - ")
+                               .append(time.getEndTime())
+                               .append("  |  ").append(time.getVenue());
+                    }
+                }
+
+                courseDetails.setText(details.toString());
+            }
+        );
+
+        Label coursesHeading = new Label("Available Courses");
+        coursesHeading.setStyle("-fx-font-size: 22px; -fx-font-weight: bold;");
+
+        VBox coursesPage = new VBox(15, coursesHeading, catalogList, courseDetails);
+
+
+        // PAGE 2: COURSE REGISTRATION
+        Label registrationHeading = new Label("Course Registration");
+        registrationHeading.setStyle("-fx-font-size: 22px; -fx-font-weight: bold;");
+
+        Label instructions = new Label("Select a section, then register or drop it.");
+
+        HBox actions = new HBox(12, registerButton, dropButton);
+
+        VBox registrationPage = new VBox(
+            15, registrationHeading, instructions, sectionList, actions
+        );
+
+
+        // SIDEBAR NAVIGATION
+        Button coursesNav = new Button("Available Courses");
+        Button registrationNav = new Button("Registration");
+        Button timetableNav = new Button("My Timetable");
+
+        String navStyle =
+            "-fx-background-color: transparent;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-alignment: CENTER_LEFT;" +
+            "-fx-padding: 14px;";
+
+        coursesNav.setStyle(navStyle);
+        registrationNav.setStyle(navStyle);
+        timetableNav.setStyle(navStyle);
+
+        coursesNav.setMaxWidth(Double.MAX_VALUE);
+        registrationNav.setMaxWidth(Double.MAX_VALUE);
+        timetableNav.setMaxWidth(Double.MAX_VALUE);
+
+        VBox sidebar = new VBox(15,
+            coursesNav,
+            registrationNav,
+            timetableNav
+        );
+
+        sidebar.setPrefWidth(190);
+        sidebar.setPadding(new Insets(20));
+        sidebar.setStyle("-fx-background-color: #17365D;");
+
+
+        // MAIN WINDOW
+        BorderPane root = new BorderPane();
+
+        root.setTop(title);
+        root.setLeft(sidebar);
+        root.setCenter(coursesPage);
+
+        root.setStyle("-fx-background-color: #F4F7FB;");
+        BorderPane.setMargin(title, new Insets(25));
+
+        coursesPage.setPadding(new Insets(25));
+        registrationPage.setPadding(new Insets(25));
+
+
+        // CHANGE PAGES WHEN THE SIDEBAR BUTTONS ARE CLICKED
+        coursesNav.setOnAction(e -> root.setCenter(coursesPage));
+
+        registrationNav.setOnAction(e -> root.setCenter(registrationPage));
+
+        timetableNav.setOnAction(e ->
+            root.setCenter(createTimetablePage(registration))
+        );
+
+
+        Scene scene = new Scene(root, 1050, 650);
+
+        stage.setTitle("Course Registration Portal");
         stage.setScene(scene);
         stage.show();
+
         
         
 
         
     }
+
+    private VBox createTimetablePage(Registration registration) {
+        Label heading = new Label("My Timetable");
+        heading.setStyle("-fx-font-size: 22px; -fx-font-weight: bold;");
+
+        GridPane grid = new GridPane();
+        grid.setHgap(12);
+        String[] days = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday"};
+        for (int i = 0; i < days.length; i++) {
+            VBox column = new VBox(12);
+            column.setPrefWidth(155);
+            column.setMinHeight(350);
+            column.setPadding(new Insets(12));
+            column.setStyle("-fx-background-color: #E8EEF6; -fx-border-color: #17365D; -fx-border-width: 1px;");
+            Label dayLabel = new Label(days[i]);
+            dayLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;" + "-fx-text-fill: #17365D;");
+            column.getChildren().add(dayLabel);
+
+            boolean hasClass = false;
+            for(Section section : registration.getTimetable().getRegisteredSections()) {
+                for (TimeSlot time : section.getSessions()) {
+                    if (time.getDay().equalsIgnoreCase(days[i])) {
+                        Label classLabel = new Label(section.getCourse().getCourseCode() + "\n" + time.getStartTime() + "-" + time.getEndTime() + "\n" + time.getVenue());
+                        classLabel.setWrapText(true);
+                        classLabel.setMaxWidth(Double.MAX_VALUE);
+                        classLabel.setStyle(
+                            "-fx-background-color: #DCE6F1;" +
+                            "-fx-text-fill: #17365D;" +
+                            "-fx-padding: 12px;" +
+                            "-fx-background-radius: 6px;"
+                        );
+
+                        column.getChildren().add(classLabel);
+                        hasClass = true;
+                    }
+                }
+            }
+
+            if (!hasClass) {
+                column.getChildren().add(new Label("No classes"));
+            }
+
+            grid.add(column, i, 0);
+        }
+
+        ScrollPane scroll = new ScrollPane(grid);
+        scroll.setFitToWidth(true);
+
+        VBox page = new VBox(20, heading, scroll);
+        page.setPadding(new Insets(25));
+
+        return page;
+
+    }
+
+
 
     public void saveRegistration(Registration registration) {
         try{
