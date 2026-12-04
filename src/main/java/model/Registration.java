@@ -1,6 +1,5 @@
 package main.java.model;
 
-import main.java.model.Course;
 import java.util.List;
 import main.java.validation.ClashDetector;
 import main.java.validation.CreditValidator;

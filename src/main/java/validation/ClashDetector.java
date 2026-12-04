@@ -9,30 +9,33 @@ import main.java.model.Timetable;
 public class ClashDetector {
 
     public List<Section> findConflicts(Section section, Timetable timetable) {
-        List<Section> conflicts = new ArrayList<>();
+        List<Section> conflictingSections = new ArrayList<>();
         if (section == null || timetable == null) {
-            return conflicts;
+            return conflictingSections;
         }
 
-        List<TimeSlot> candidateSlots = section.getSessions();
+        List<TimeSlot> newSessions = section.getSessions();
         List<Section> registeredSections = timetable.getRegisteredSections();
-        if (candidateSlots == null || candidateSlots.isEmpty()
+        if (newSessions == null || newSessions.isEmpty()
                 || registeredSections == null || registeredSections.isEmpty()) {
-            return conflicts;
+            return conflictingSections;
         }
 
-        for (Section existing : registeredSections) {
-            if (existing != null && hasOverlap(existing.getSessions(), candidateSlots)) {
-                conflicts.add(existing);
+        for (Section registered : registeredSections) {
+            if (registered != null && hasOverlap(registered.getSessions(), newSessions)) {
+                conflictingSections.add(registered);
             }
         }
-        return conflicts;
+
+        return conflictingSections;
     }
 
+    
     public List<Section> findConflicts(Timetable timetable, Section section) {
         return findConflicts(section, timetable);
     }
 
+    
     public boolean detectClash(Timetable timetable, Section section) {
         return !findConflicts(section, timetable).isEmpty();
     }
@@ -41,20 +44,21 @@ public class ClashDetector {
         return !findConflicts(section, timetable).isEmpty();
     }
 
-    private boolean hasOverlap(List<TimeSlot> existingSlots, List<TimeSlot> candidateSlots) {
-        if (existingSlots == null || existingSlots.isEmpty()) {
+    private boolean hasOverlap(List<TimeSlot> registeredSlots, List<TimeSlot> newSlots) {
+        if (registeredSlots == null || registeredSlots.isEmpty()) {
             return false;
         }
-        for (TimeSlot existingSlot : existingSlots) {
+        for (TimeSlot existingSlot : registeredSlots) {
             if (existingSlot == null) {
                 continue;
             }
-            for (TimeSlot candidateSlot : candidateSlots) {
-                if (candidateSlot != null && existingSlot.overlapsWith(candidateSlot)) {
+            for (TimeSlot newSlot : newSlots) {
+                if (newSlot != null && existingSlot.overlapsWith(newSlot)) {
                     return true;
                 }
             }
         }
         return false;
     }
-}
+}   
+
