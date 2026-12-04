@@ -1,4 +1,4 @@
-package main.java.model;
+package model;
 
 // A practical course. Unlike the other types, its sections must include an actual lab session.
 public class LabCourse extends Course {

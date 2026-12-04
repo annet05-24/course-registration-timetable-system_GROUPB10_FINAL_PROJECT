@@ -1,8 +1,8 @@
-package main.java.validation;
+package validation;
 
-import main.java.model.Course;
-import main.java.model.Student;
-import main.java.model.Timetable;
+import model.Course;
+import model.Student;
+import model.Timetable;
 
 // Checks a new course against the student's semester credit limit.
 // Credits are doubles because some courses, such as labs, carry half a credit.

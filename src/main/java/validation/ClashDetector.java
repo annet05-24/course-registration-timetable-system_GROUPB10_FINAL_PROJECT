@@ -1,10 +1,10 @@
-package main.java.validation;
+package validation;
 
 import java.util.ArrayList;
 import java.util.List;
-import main.java.model.Section;
-import main.java.model.TimeSlot;
-import main.java.model.Timetable;
+import model.Section;
+import model.TimeSlot;
+import model.Timetable;
 
 public class ClashDetector {
 

@@ -1,7 +1,7 @@
 import java.time.LocalTime;
 import java.util.List;
-import main.java.model.*;
-import main.java.validation.ClashDetector;
+import model.*;
+import validation.ClashDetector;
 
 // Tests for Role C: TimeSlot, Timetable and ClashDetector. Plain Java, no JUnit needed.
 public class TimetableClashTest {

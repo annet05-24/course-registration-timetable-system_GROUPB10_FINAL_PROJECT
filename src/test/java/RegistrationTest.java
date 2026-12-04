@@ -1,5 +1,5 @@
 import java.time.LocalTime;
-import main.java.model.*;
+import model.*;
 
 // Tests for the registration rules (Role B). Plain Java, so no JUnit setup is needed.
 // Each test builds a fresh student and courses, so one test cannot affect another.
