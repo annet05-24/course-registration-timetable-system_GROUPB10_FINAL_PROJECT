@@ -1,4 +1,4 @@
-package main.java.model;
+package model;
 
 // A student taking part in registration. maxUnits is the most credits they can carry in a semester.
 public class Student {

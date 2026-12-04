@@ -1,15 +1,15 @@
-package main.java.validation;
+package validation;
 
 import java.time.LocalTime;
 import java.util.List;
-import main.java.model.CoreCourse;
-import main.java.model.Course;
-import main.java.model.ElectiveCourse;
-import main.java.model.LabCourse;
-import main.java.model.Registration;
-import main.java.model.Section;
-import main.java.model.Student;
-import main.java.model.TimeSlot;
+import model.CoreCourse;
+import model.Course;
+import model.ElectiveCourse;
+import model.LabCourse;
+import model.Registration;
+import model.Section;
+import model.Student;
+import model.TimeSlot;
 
 public class SystemTestRunner {
 
@@ -45,7 +45,7 @@ public class SystemTestRunner {
         System.out.println("Tue 09:00-10:30 overlaps Thu 09:00-10:30 (different day)? " + tueMorning.overlapsWith(thuSameTime));
 
         System.out.println("\n=== 3. CLASH DETECTOR & REGISTRATION FLOW ===");
-        Student student = new Student("77162029", "Annet", "Computer Engineering", 2, 6.0);
+        Student student = new Student("S0002", "Sample Student", "Computer Science", 2, 6.0);
         Registration registration = new Registration(student, "Sem 1");
         ClashDetector detector = new ClashDetector();
 

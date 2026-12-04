@@ -1,9 +1,9 @@
-package main.java.manager;
+package manager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import main.java.model.Course;
-import main.java.model.Section;
+import model.Course;
+import model.Section;
 
 // Keeps every course on offer. Courses are stored in a HashMap with the course code as the key,
 // so finding a course by its code is a direct lookup instead of searching through a list.

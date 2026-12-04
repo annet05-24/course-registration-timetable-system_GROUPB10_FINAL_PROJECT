@@ -1,8 +1,8 @@
-package main.java.model;
+package model;
 
 import java.util.List;
-import main.java.validation.ClashDetector;
-import main.java.validation.CreditValidator;
+import validation.ClashDetector;
+import validation.CreditValidator;
 
 public class Registration {
 
