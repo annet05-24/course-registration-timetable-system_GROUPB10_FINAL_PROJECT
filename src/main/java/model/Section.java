@@ -21,7 +21,7 @@ public class Section {
         this.sessions = new ArrayList<>();
     }
 
-    public String getSectionID() {
+    public String getSectionId() {
         return sectionID;
     }
 
@@ -50,7 +50,8 @@ public class Section {
         sessions.add(session);
     }
 
-    // This is what shows up in the GUI list, e.g. "CS213-A  Object Oriented Programming  (Mon, Wed)"
+    // This is what shows up in the GUI list, e.g. "CS213-A Object Oriented
+    // Programming (Mon, Wed)"
     @Override
     public String toString() {
         String days = "";

@@ -11,7 +11,7 @@ public abstract class Course {
     private String courseName;
     private double units;
     private int recommendedYear;
-    private HashSet<String> requiredMajors;
+    private HashSet<String> requiredMajors; // <String> means each major name stored in the set is a String i'e Computer Science
     private ArrayList<Section> sections;
 
     public Course(String courseCode, String courseName, double units, int recommendedYear) {

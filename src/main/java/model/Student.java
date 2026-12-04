@@ -10,7 +10,7 @@ public class Student {
     private double maxUnits;
 
     public Student(String studentID, String name, String major, int yearGroup, double maxUnits) {
-        // A limit of zero or less would block every registration, so we stop it here
+
         if (maxUnits <= 0) {
             throw new IllegalArgumentException("Credit limit must be more than zero.");
         }
@@ -21,7 +21,7 @@ public class Student {
         this.maxUnits = maxUnits;
     }
 
-    public String getStudentID() {
+    public String getStudentId() {
         return studentID;
     }
 

@@ -213,3 +213,14 @@ This README will be updated throughout the development process to reflect:
 ---
 
 **Group B10 – CS 213 Object-Oriented Programming Project**
+
+## Running the Interface
+
+Install Maven and Java 21, then run this command from the project folder:
+
+```powershell
+mvn javafx:run
+```
+
+The interface includes sample courses and sections, course/section selection,
+registration and drop actions, validation messages, and a weekly timetable view.

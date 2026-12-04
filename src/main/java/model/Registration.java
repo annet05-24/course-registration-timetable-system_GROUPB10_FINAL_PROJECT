@@ -1,6 +1,7 @@
 package main.java.model;
 
-import java.util.ArrayList;
+import main.java.model.Course;
+import java.util.List;
 import main.java.validation.ClashDetector;
 import main.java.validation.CreditValidator;
 
@@ -12,16 +13,14 @@ public class Registration {
     private final CreditValidator creditValidator;
     private final ClashDetector clashDetector;
 
-
     public Registration(Student student, String semester) {
         this.student = student;
         this.semester = semester;
-        this.timetable = new Timetable();            // composition: Registration owns it
+        this.timetable = new Timetable(); // composition: Registration owns it
         this.creditValidator = new CreditValidator();
         this.clashDetector = new ClashDetector();
     }
 
-    
     public static class RegistrationResult {
         private final boolean success;
         private final String message;
@@ -30,29 +29,33 @@ public class Registration {
             this.success = success;
             this.message = message;
         }
-        public boolean isSuccess() { 
-            return success; 
+
+        public boolean isSuccess() {
+            return success;
 
         }
-        public String getMessage() { 
-            return message; 
+
+        public String getMessage() {
+            return message;
 
         }
+
         @Override
         public String toString() {
             return (success ? "OK: " : "REJECTED: ") + message;
         }
     }
 
-    
     public RegistrationResult registerCourse(Section section) {
         if (section == null) {
             return new RegistrationResult(false, "No section was selected.");
         }
-        Course course = section.getCourse();      // a Course reference: could be Core, Elective or Lab
+        Course course = section.getCourse(); // a Course reference: could be Core, Elective or Lab
 
-        // The checks run in this order on purpose. The duplicate check comes first so that
-        // taking the same course twice is reported as a duplicate, not as going over the limit.
+        // The checks run in this order on purpose. The duplicate check comes first so
+        // that
+        // taking the same course twice is reported as a duplicate, not as going over
+        // the limit.
 
         if (timetable.hasCourse(course)) {
             return new RegistrationResult(false,
@@ -64,7 +67,7 @@ public class Registration {
         }
         // findConflicts gives back every registered section that overlaps, so one call
         // tells us both whether there is a clash and which course it is with
-        ArrayList<Section> conflicts = clashDetector.findConflicts(section, timetable);
+        List<Section> conflicts = clashDetector.findConflicts(section, timetable);
         if (!conflicts.isEmpty()) {
             Section other = conflicts.get(0);
             return new RegistrationResult(false,
@@ -73,7 +76,7 @@ public class Registration {
         }
         if (!course.validateSection(section)) {
             return new RegistrationResult(false,
-                    "Section " + section.getSectionID() + " does not meet the rules for a "
+                    "Section " + section.getSectionId() + " does not meet the rules for a "
                             + course.getCourseType() + " course.");
         }
 
@@ -102,7 +105,15 @@ public class Registration {
                         + timetable.getTotalUnits() + "/" + student.getMaxUnits() + ".");
     }
 
-    public Student getStudent() { return student; }
-    public String getSemester() { return semester; }
-    public Timetable getTimetable() { return timetable; }
+    public Student getStudent() {
+        return student;
+    }
+
+    public String getSemester() {
+        return semester;
+    }
+
+    public Timetable getTimetable() {
+        return timetable;
+    }
 }

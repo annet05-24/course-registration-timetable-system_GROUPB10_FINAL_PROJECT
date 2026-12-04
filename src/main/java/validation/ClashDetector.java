@@ -8,44 +8,31 @@ import main.java.model.Timetable;
 
 public class ClashDetector {
 
-    /**
-     * Returns every registered {@link Section} in {@code timetable} whose
-     * {@link TimeSlot}s overlap with any {@link TimeSlot} in {@code section},
-     * or an empty list if there are no clashes.
-     */
     public List<Section> findConflicts(Section section, Timetable timetable) {
-        List<Section> conflictingSections = new ArrayList<>();
+        List<Section> conflicts = new ArrayList<>();
         if (section == null || timetable == null) {
-            return conflictingSections;
+            return conflicts;
         }
 
-        List<TimeSlot> newSessions = section.getSessions();
+        List<TimeSlot> candidateSlots = section.getSessions();
         List<Section> registeredSections = timetable.getRegisteredSections();
-        if (newSessions == null || newSessions.isEmpty()
+        if (candidateSlots == null || candidateSlots.isEmpty()
                 || registeredSections == null || registeredSections.isEmpty()) {
-            return conflictingSections;
+            return conflicts;
         }
 
-        for (Section registered : registeredSections) {
-            if (registered != null && hasOverlap(registered.getSessions(), newSessions)) {
-                conflictingSections.add(registered);
+        for (Section existing : registeredSections) {
+            if (existing != null && hasOverlap(existing.getSessions(), candidateSlots)) {
+                conflicts.add(existing);
             }
         }
-
-        return conflictingSections;
+        return conflicts;
     }
 
-    /**
-     * Overload matching the parameter order shown in the proposal's UML diagram.
-     */
     public List<Section> findConflicts(Timetable timetable, Section section) {
         return findConflicts(section, timetable);
     }
 
-    /**
-     * Convenience helper returning {@code true} if at least one registered
-     * section clashes with {@code section}.
-     */
     public boolean detectClash(Timetable timetable, Section section) {
         return !findConflicts(section, timetable).isEmpty();
     }
@@ -54,21 +41,20 @@ public class ClashDetector {
         return !findConflicts(section, timetable).isEmpty();
     }
 
-    private boolean hasOverlap(List<TimeSlot> registeredSlots, List<TimeSlot> newSlots) {
-        if (registeredSlots == null || registeredSlots.isEmpty()) {
+    private boolean hasOverlap(List<TimeSlot> existingSlots, List<TimeSlot> candidateSlots) {
+        if (existingSlots == null || existingSlots.isEmpty()) {
             return false;
         }
-        for (TimeSlot existingSlot : registeredSlots) {
+        for (TimeSlot existingSlot : existingSlots) {
             if (existingSlot == null) {
                 continue;
             }
-            for (TimeSlot newSlot : newSlots) {
-                if (newSlot != null && existingSlot.overlapsWith(newSlot)) {
+            for (TimeSlot candidateSlot : candidateSlots) {
+                if (candidateSlot != null && existingSlot.overlapsWith(candidateSlot)) {
                     return true;
                 }
             }
         }
         return false;
     }
-}   
-
+}
