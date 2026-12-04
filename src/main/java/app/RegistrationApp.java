@@ -51,9 +51,9 @@ public class RegistrationApp extends Application {
 
     private static final int MIN_WEEKLY_SESSIONS = 2;
 
-    // Alphabetical order: Friday, Monday, Thursday, Tuesday, Wednesday
-    private static final String[] ALPHABETICAL_DAYS = {
-        "Friday", "Monday", "Thursday", "Tuesday", "Wednesday"
+    // Teaching days in calendar order, used for the day filter, the session table and the weekly grid
+    private static final String[] WEEK_DAYS = {
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"
     };
 
     private static final String ROOT_BG_STYLE =
@@ -281,14 +281,14 @@ public class RegistrationApp extends Application {
 
         List<String> filterOptions = new ArrayList<>();
         filterOptions.add("All Days");
-        filterOptions.addAll(Arrays.asList(ALPHABETICAL_DAYS));
+        filterOptions.addAll(Arrays.asList(WEEK_DAYS));
 
         HBox dayRow = new HBox(8);
         dayRow.setAlignment(Pos.CENTER_LEFT);
         dayFilterComboBox = new ComboBox<>(FXCollections.observableArrayList(filterOptions));
         dayFilterComboBox.getSelectionModel().selectFirst();
         dayFilterComboBox.valueProperty().addListener((obs, o, n) -> refreshTimetableTable());
-        dayRow.getChildren().addAll(new Label("Filter Session Table by Day (Alphabetical):"), dayFilterComboBox);
+        dayRow.getChildren().addAll(new Label("Filter Session Table by Day:"), dayFilterComboBox);
 
         timetableTableView = new TableView<>();
         timetableTableView.setPrefHeight(115);
@@ -311,7 +311,7 @@ public class RegistrationApp extends Application {
 
         timetableTableView.getColumns().addAll(dayCol, timeCol, courseCol, typeCol, venueCol);
 
-        Label gridLabel = new Label("Weekly Grid (Alphabetical: Fri, Mon, Thu, Tue, Wed):");
+        Label gridLabel = new Label("Weekly Grid (Monday to Friday):");
         gridLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: #334155;");
 
         weeklyGridPane = new GridPane();
@@ -319,9 +319,9 @@ public class RegistrationApp extends Application {
         weeklyGridPane.setVgap(4);
         weeklyGridPane.setPadding(new Insets(5));
         weeklyGridPane.setStyle("-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 5;");
-        for (int c = 0; c < ALPHABETICAL_DAYS.length; c++) {
+        for (int c = 0; c < WEEK_DAYS.length; c++) {
             ColumnConstraints cc = new ColumnConstraints();
-            cc.setPercentWidth(100.0 / ALPHABETICAL_DAYS.length);
+            cc.setPercentWidth(100.0 / WEEK_DAYS.length);
             cc.setHgrow(Priority.ALWAYS);
             weeklyGridPane.getColumnConstraints().add(cc);
         }
@@ -709,7 +709,9 @@ public class RegistrationApp extends Application {
             }
         }
 
-        rows.sort(Comparator.comparing(SessionRow::getDay, String.CASE_INSENSITIVE_ORDER)
+        // Sort by day of the week (Monday first), then by start time
+        List<String> dayOrder = Arrays.asList(WEEK_DAYS);
+        rows.sort(Comparator.comparingInt((SessionRow row) -> dayOrder.indexOf(row.getDay()))
                 .thenComparing(SessionRow::getTimeRange));
 
         timetableTableView.setItems(FXCollections.observableArrayList(rows));
@@ -718,8 +720,8 @@ public class RegistrationApp extends Application {
     private void refreshWeeklyGrid() {
         weeklyGridPane.getChildren().clear();
 
-        for (int col = 0; col < ALPHABETICAL_DAYS.length; col++) {
-            String day = ALPHABETICAL_DAYS[col];
+        for (int col = 0; col < WEEK_DAYS.length; col++) {
+            String day = WEEK_DAYS[col];
             Label dayHeader = new Label(day);
             dayHeader.setStyle("-fx-font-weight: bold; -fx-padding: 3; -fx-text-fill: #0f294a;");
             weeklyGridPane.add(dayHeader, col, 0);

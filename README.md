@@ -12,7 +12,7 @@
 
 The **Course Registration and Timetable Management System** is a Java 21 and JavaFX desktop application managed with Apache Maven, designed to help Ashesi University students manage their course registration and organise their academic timetables.
 
-The application allows students to view available courses, select course sections, register for or drop courses, enforce credit limits and minimum weekly session requirements, detect scheduling clashes and resolve them either by registering for a non-clashing section of the same course or dropping a conflicting course, inspect an alphabetically organised weekly timetable (`Friday`, `Monday`, `Thursday`, `Tuesday`, `Wednesday`), and persist registration records to disk (`registrations.txt`, one `COURSECODE,SECTION` line per registered section).
+The application allows students to view available courses, select course sections, register for or drop courses, enforce credit limits and minimum weekly session requirements, detect scheduling clashes and resolve them either by registering for a non-clashing section of the same course or dropping a conflicting course, inspect a weekly timetable laid out from Monday to Friday, and persist registration records to disk (`registrations.txt`, one `COURSECODE,SECTION` line per registered section).
 
 ---
 
@@ -50,7 +50,7 @@ The application includes:
 4. **Course Registration & Dropping:** Support registering for courses, dropping registered courses, and switching to a non-clashing section of the same course or dropping a conflicting course when a time conflict occurs.
 5. **Credit Validation:** Ensure students remain within the permitted credit limit (`CreditValidator`).
 6. **Clash Detection & Resolution:** Identify overlapping meeting times before registration (`ClashDetector`) and offer resolution options.
-7. **Timetable Generation:** Display registered sessions in both a filterable session table and an alphabetically sorted weekly timetable grid.
+7. **Timetable Generation:** Display registered sessions in both a filterable session table and a Monday to Friday weekly timetable grid.
 8. **Data Storage:** Save and load registered sections via `DataStore` (`registrations.txt`).
 9. **Graphical User Interface:** Provide an interactive JavaFX desktop interface (`RegistrationApp`).
 
